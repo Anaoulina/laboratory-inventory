@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Equipment - LabInventory</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="form-page">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <div>
+
+                <p class="breadcrumb">INVENTORY / EDIT EQUIPMENT</p>
+
+                <h1>Edit Equipment</h1>
+
+                <p class="form-subtitle">
+                    Update the information of this laboratory equipment.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('home') }}"
+               class="close-button">×</a>
+
+        </div>
+
+
+        <form method="POST" class="equipment-form">
+
+            <div class="form-grid">
+
+
+                <!-- NAME -->
+                <div class="form-group">
+
+                    <label for="name">Equipment Name *</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ equipment.name }}"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+                <div class="form-group">
+
+                    <label for="category">Equipment Category *</label>
+
+                    <select id="category" name="category" required>
+
+                        {% for category in categories %}
+
+                        <option value="{{ category }}"
+                            {% if equipment.category == category %}
+                                selected
+                            {% endif %}>
+
+                            {{ category }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- LOCATION -->
+                <div class="form-group">
+
+                    <label for="location">Equipment Location</label>
+
+                    <select id="location" name="location">
+
+                        <option value=""
+                            {% if not equipment.location %}selected{% endif %}>
+                            Choose a location
+                        </option>
+
+                        {% for location in locations %}
+
+                        <option value="{{ location }}"
+                            {% if equipment.location == location %}
+                                selected
+                            {% endif %}>
+
+                            {{ location }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- STATUS -->
+                <div class="form-group">
+
+                    <label for="status">Equipment Status *</label>
+
+                    <select id="status" name="status" required>
+
+                        {% for status in statuses %}
+
+                        <option value="{{ status }}"
+                            {% if equipment.status == status %}
+                                selected
+                            {% endif %}>
+
+                            {% if status == "Disponible" %}
+                                Available
+                            {% elif status == "En maintenance" %}
+                                Maintenance
+                            {% elif status == "Hors service" %}
+                                Out of service
+                            {% elif status == "Non utilisé" %}
+                                Not used in the laboratory
+                            {% endif %}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group full-width">
+
+                    <label for="description">
+                        Equipment Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        maxlength="500">{{ equipment.description }}</textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <a href="{{ url_for('home') }}"
+                   class="cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-button">
+                    Save Changes
+                </button>
+
+            </div>
+
+            <p class="required-note">
+                * Required fields
+            </p>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

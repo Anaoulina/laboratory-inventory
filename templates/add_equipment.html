@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Equipment - LabInventory</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="form-page">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <div>
+
+                <p class="breadcrumb">INVENTORY / NEW EQUIPMENT</p>
+
+                <h1>Create Equipment</h1>
+
+                <p class="form-subtitle">
+                    Add a new equipment to your laboratory inventory.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('home') }}"
+               class="close-button">×</a>
+
+        </div>
+
+
+        <form method="POST" class="equipment-form">
+
+            <div class="form-grid">
+
+
+                <!-- NAME -->
+                <div class="form-group">
+
+                    <label for="name">Equipment Name *</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter equipment name"
+                        maxlength="100"
+                        required>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+                <div class="form-group">
+
+                    <label for="category">Equipment Category *</label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">Choose a category</option>
+
+                        <option value="Computer">Computer</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Network">Network equipment</option>
+                        <option value="Laboratory">Laboratory equipment</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LOCATION -->
+                <div class="form-group">
+
+                    <label for="location">Equipment Location</label>
+
+                    <select id="location" name="location">
+
+                        <option value="">Choose a location</option>
+
+                        <option value="Laboratory A">Laboratory A</option>
+                        <option value="Laboratory B">Laboratory B</option>
+                        <option value="Computer Room">Computer Room</option>
+                        <option value="Storage Room">Storage Room</option>
+                        <option value="Administration">Administration</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- STATUS -->
+                <div class="form-group">
+
+                    <label for="status">Equipment Status *</label>
+
+                    <select id="status" name="status" required>
+
+                        <option value="Disponible">Available</option>
+
+                        <option value="En maintenance">
+                            Maintenance
+                        </option>
+
+                        <option value="Hors service">
+                            Out of service
+                        </option>
+
+                        <option value="Non utilisé">
+                            Not used in the laboratory
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group full-width">
+
+                    <label for="description">
+                        Equipment Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Enter equipment details, model, specifications..."></textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <a href="{{ url_for('home') }}"
+                   class="cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-button">
+                    Add Equipment
+                </button>
+
+            </div>
+
+            <p class="required-note">
+                * Required fields
+            </p>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

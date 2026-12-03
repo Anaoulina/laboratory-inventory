@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laboratory Inventory</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <span>Lab<span class="brand-light">Inventory</span></span>
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-title">OVERVIEW</p>
+
+            <a href="{{ url_for('home') }}" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#inventory" class="nav-link">
+                <span>◷</span> Equipment
+            </a>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-title">MANAGEMENT</p>
+
+            <a href="{{ url_for('add_equipment') }}" class="nav-link">
+                <span>＋</span> Add equipment
+            </a>
+
+            <a href="#inventory" class="nav-link">
+                <span>▤</span> Inventory
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            <div class="profile-avatar">LA</div>
+
+            <div>
+                <strong>Lab Administrator</strong>
+                <small>Inventory manager</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">OVERVIEW / INVENTORY</p>
+                <h1>Equipment and Labs</h1>
+            </div>
+
+            <a href="{{ url_for('add_equipment') }}"
+               class="primary-button">
+                + New equipment
+            </a>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-heading">
+                    <span>Total units</span>
+                    <span class="stat-icon blue">▦</span>
+                </div>
+
+                <h2>{{ total }}</h2>
+                <p>Registered equipment</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-heading">
+                    <span>Available</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+
+                <h2 class="green-text">{{ available }}</h2>
+                <p>Ready to use</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-heading">
+                    <span>Maintenance</span>
+                    <span class="stat-icon orange">⚙</span>
+                </div>
+
+                <h2 class="orange-text">{{ maintenance }}</h2>
+                <p>Under maintenance</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-heading">
+                    <span>Out of service</span>
+                    <span class="stat-icon red">!</span>
+                </div>
+
+                <h2 class="red-text">{{ out_of_service }}</h2>
+                <p>Unavailable equipment</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-heading">
+                    <span>Not in use</span>
+                    <span class="stat-icon gray">○</span>
+                </div>
+
+                <h2 class="gray-text">{{ unused }}</h2>
+                <p>Not used in laboratory</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVENTORY SECTION -->
+        <section class="inventory-section" id="inventory">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Equipment Inventory</h2>
+                    <p>Manage and monitor your laboratory equipment</p>
+                </div>
+
+                <span class="equipment-count">
+                    {{ total }} equipment(s)
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search equipment by name or category...">
+
+            </div>
+
+
+            <!-- EQUIPMENT TABLE -->
+            <div class="table-container">
+
+                <table id="equipmentTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>Equipment</th>
+                            <th>Status</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for equipment in equipments %}
+
+                        <tr>
+
+                            <!-- EQUIPMENT NAME -->
+                            <td>
+
+                                <div class="equipment-name">
+
+                                    <strong>{{ equipment.name }}</strong>
+
+                                    <small>
+                                        #EQ-{{ "%04d"|format(equipment.id) }}
+                                    </small>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+                            <td>
+
+                                <span class="status-badge
+                                    {% if equipment.status == 'Disponible' %}disponible
+                                    {% elif equipment.status == 'En maintenance' %}en-maintenance
+                                    {% elif equipment.status == 'Hors service' %}hors-service
+                                    {% elif equipment.status == 'Non utilisé' %}non-utilise
+                                    {% endif %}">
+
+                                    {{ equipment.status }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- CATEGORY -->
+                            <td>{{ equipment.category }}</td>
+
+
+                            <!-- LOCATION -->
+                            <td>
+                                {{ equipment.location or 'Not specified' }}
+                            </td>
+
+
+                            <!-- DESCRIPTION -->
+                            <td>
+                                {{ equipment.description or '-' }}
+                            </td>
+
+
+                            <!-- ACTIONS -->
+                            <td>
+
+                                <div class="table-actions">
+
+                                    <!-- QUICK STATUS UPDATE -->
+                                    <form
+                                        class="update-form"
+                                        action="{{ url_for('update_status', equipment_id=equipment.id) }}"
+                                        method="POST">
+
+                                        <select name="status">
+
+                                            {% for status in [
+                                                "Disponible",
+                                                "En maintenance",
+                                                "Hors service",
+                                                "Non utilisé"
+                                            ] %}
+
+                                            <option value="{{ status }}"
+                                                {% if equipment.status == status %}selected{% endif %}>
+
+                                                {{ status }}
+
+                                            </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                        <button type="submit"
+                                                class="update-button">
+                                            Save
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- FULL EDIT -->
+                                    <a
+                                        href="{{ url_for('edit_equipment', equipment_id=equipment.id) }}"
+                                        class="edit-button">
+
+                                        Edit
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-state">
+
+                                <div class="empty-icon">▤</div>
+
+                                <strong>No equipment found</strong>
+
+                                <p>
+                                    Start by adding your first laboratory equipment.
+                                </p>
+
+                                <a href="{{ url_for('add_equipment') }}"
+                                   class="primary-button">
+                                    + Add equipment
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            Laboratory Inventory Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SEARCH SCRIPT -->
+<script>
+
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll(
+            "#equipmentTable tbody tr"
+        );
+
+        rows.forEach(row => {
+
+            const rowText = row.textContent.toLowerCase();
+
+            row.style.display = rowText.includes(searchValue)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
