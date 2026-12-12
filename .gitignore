@@ -8,13 +8,17 @@ __pycache__/
 .venv/
 venv/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
 
 # IDE
 .vscode/
 .idea/
+
+# Deployment archives
+*.zip
 
 # System
 .DS_Store
